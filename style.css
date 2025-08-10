@@ -1,0 +1,319 @@
+/* ===== BASE STYLES ===== */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  font-family: Nunito, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-half {
+  background: url('./paraimages/hero3.jpg') center/cover no-repeat fixed;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+.heading {
+  color: white;
+  font-size: 4rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s ease-out;
+}
+
+/* ===== FIXED NAVBAR ===== */
+.fixed-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1030;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== PARALLAX SECTION ===== */
+.section1 {
+  position: relative;
+  height: 100vh; /* Double viewport height */
+  overflow: hidden;
+}
+
+.parallax-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('./paraimages/section2.jpg') center/cover no-repeat;
+  background-attachment: fixed; /* Key property for parallax */
+  filter: blur(0.5rem) brightness(0.95);
+  z-index: 1;
+}
+
+.parallax-wrapper {
+  position: relative;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 5vh;
+  transform: translateY(0);
+  animation: rise-up 15s linear infinite alternate;
+}
+
+.custom-section1 {
+  background: rgba(235, 217, 191, 0.92);
+  width: 80%;
+  max-width: 80%;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 0.1rem solid #d9d9d9;
+  box-shadow: 0 0.5rem 1rem rgba(35, 234, 184, 0.3);
+}
+
+
+
+.stretched-link{
+  color: rgb(49, 95, 76);
+}
+
+/* Animation for upward movement */
+@keyframes rise-up {
+  0% { transform: translateY(20vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* Fallback for browsers that don't support background-attachment: fixed */
+@supports not (background-attachment: fixed) {
+  .parallax-bg {
+    position: fixed;
+    animation: bg-scroll 20s linear infinite;
+  }
+  @keyframes bg-scroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20%); }
+  }
+}
+
+/* section2 */
+
+/* Base Styles */
+body {
+  font-family: 'Hepta Slab', serif;
+  background: #efecdb;
+  color: #5D4037;
+  overflow-x: hidden;
+  padding-bottom: 60px; /* For fixed navbar */
+}
+
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  width: 1px;
+  height: 1px;
+}
+
+/* Horizontal Scroll Wrapper */
+.external {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.horizontal-scroll-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100vh;
+  transform: rotate(-90deg) translate3d(0,-100vh,0);
+  transform-origin: right top;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0;
+  height: 100vw;
+  perspective: 1px;
+  transform-style: preserve-3d;
+  padding-bottom: 10rem;
+}
+
+/* Image Cards */
+.img-wrapper {
+  transform: rotate(90deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  transform-origin: 50% 50%;
+  transition: 1s;
+  margin: 2rem 0;
+}
+
+.card-content {
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 10px 50px rgba(95, 47, 17, 0.2);
+  text-align: center;
+}
+
+.card-content img {
+  max-width: 45vh;
+  max-height: 50vh;
+  display: block;
+  margin: 0 auto;
+}
+
+.card-content h3 {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* Parallax Effects */
+.slower {
+  transform: rotate(90deg) translateZ(-.2px) scale(1.1);
+}
+.slower1 {
+  transform: rotate(90deg) translateZ(-.25px) scale(1.05);
+}
+.slower-down {
+  transform: rotate(90deg) translateZ(-.2px) scale(1.1);
+}
+.faster {
+  transform: rotate(90deg) translateZ(.15px) scale(0.8);
+}
+.faster1 {
+  transform: rotate(90deg) translateZ(.05px) scale(0.8);
+}
+
+/* Hover Effects */
+.img-wrapper:hover {
+  min-height: 65vh;
+}
+
+/* Fixed Navbar */
+.navbar.fixed-bottom {
+  z-index: 1030;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* section3 */
+
+.product-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .product-item {
+            width: 18%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 8px 0;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .buy-button:hover {
+            background-color: #0052a3;
+            transform: scale(1.05);
+        }
+
+         /* Footer Styles - Completely Separate */
+        footer {
+            background-color: #000;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #fff;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .footer-column p, 
+        .footer-column a {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 13px;
+        }
